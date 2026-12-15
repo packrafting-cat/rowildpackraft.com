@@ -97,6 +97,8 @@ def es_icono(real):
         except Exception:
             _DIM[real] = (0, 0)
     w, h = _DIM[real]
+    if real.lower().endswith(".png") and max(w, h) < 500:
+        return True  # pictogramas del maquetador
     return max(w, h) < 260
 
 
