@@ -3,8 +3,21 @@
   "url": "https://rowildpackraft.com",
   "logo": null,
   "favicon": "/assets/img/favicon.svg",
-  "email": null,
-  "redes": [],
+  "email": "info@rowildpackraft.com",
+  "redes": [
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/rowildpackraft/"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/Rowild-Packraft-103204574574532/"
+    },
+    {
+      "nombre": "YouTube",
+      "url": "https://www.youtube.com/channel/UCpjpGyjUI7mAnSNq-T2l_rg"
+    }
+  ],
   "textos": {
     "en": {
       "lema": "Packrafting trips, courses and guided tours in Spain and Patagonia",
@@ -21,7 +34,13 @@
       "otroIdioma": "Leer en castellano",
       "noExiste": "Page not found",
       "noExisteTxt": "This page doesn't exist or got lost when the old website was archived.",
-      "inicio": "Back home"
+      "inicio": "Back home",
+      "contacto": "Contact us",
+      "contactoTxt": "Write to us or call us to plan your packrafting trip, course or rental.",
+      "escribenos": "Send an email",
+      "ubicacion": "Location",
+      "telefono": "Phone",
+      "precios": "This page comes from the archive of the old website: dates, prices and availability may be out of date. Write to us before planning anything."
     },
     "es": {
       "lema": "Viajes en packraft, cursos y rutas guiadas en España y la Patagonia",
@@ -38,7 +57,19 @@
       "otroIdioma": "Read in English",
       "noExiste": "Página no encontrada",
       "noExisteTxt": "Esta página no existe o se perdió al archivar la web antigua.",
-      "inicio": "Volver al inicio"
+      "inicio": "Volver al inicio",
+      "contacto": "Contacto",
+      "contactoTxt": "Escríbenos o llámanos para organizar tu ruta, curso o alquiler de packraft.",
+      "escribenos": "Enviar un email",
+      "ubicacion": "Ubicación",
+      "telefono": "Teléfono",
+      "precios": "Esta página viene del archivo de la web antigua: fechas, precios y disponibilidad pueden no estar al día. Escríbenos antes de planificar nada."
     }
-  }
+  },
+  "telefonos": [
+    "+34 679 526 709",
+    "+34 644 22 58 36"
+  ],
+  "ubicacion": "Valencia, Spain",
+  "licencia": "TA-131-V"
 }

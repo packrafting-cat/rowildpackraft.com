@@ -22,6 +22,7 @@ eleventyComputed:
   </div>
 </header>
 <article class="{{ 'narrow' if p.tipo == 'post' else 'wrap' }} content">
+  {% if p.tipo != "post" and "€" in p.html %}<p class="aviso" style="margin:0 0 2rem">{{ t.precios }} <a href="{{ '/contact-us/' if p.lang == 'en' else '/es/contacto/' }}">{{ site.email }}</a></p>{% endif %}
   {{ p.html | safe }}
   {% if p.alternate %}<p class="aviso"><a href="{{ p.alternate }}" hreflang="{{ 'es' if p.lang == 'en' else 'en' }}">{{ t.otroIdioma }} →</a></p>{% endif %}
   {% if p.tipo == "post" %}

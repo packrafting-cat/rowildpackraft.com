@@ -34,6 +34,20 @@ FUERA = re.compile(
     r"layout_manager|znpb_template_mngr|client-galleries|documentation|booking|schedule|cgi-sys|wp-|feed|page/)"
     r"|^/20\d\d/(\d\d/)?$|^/blog/page/|/page/\d+/$|^/blog/$|^/$"
 )
+# Páginas que no se publican (formularios, galerías del tema) y duplicadas → a dónde redirigen
+NO_PUBLICAR = {("/portfolio/", "en"), ("/portfolio/porfolio-cursos/", "en"), ("/portfolio/rentalweekend/", "en"),
+               ("/portfolio/", "es"), ("/gallery/curso-packrafter-nivel-1/", "en"), ("/reservas/", "es"),
+               ("/rentals/", "en")}
+DUPLICADAS = {
+    ("/2020/03/16/bienvenidos-a-ackrafting-spain/", "en"): ("/2020/03/20/bienvenidos-a-packrafting-spain/", "en"),
+    ("/2021/05/22/packrafting-with-kids-what-you-need-to-know/", "en"): ("/2021/05/22/packrafting-with-kids/", "en"),
+    ("/rutas-guiadas/bolarque/", "en"): ("/rutas-guiadas/bolarque/", "es"),
+    ("/rutas-guiadas/cova-tallada/", "en"): ("/rutas-guiadas/cova-tallada/", "es"),
+    ("/rutas-guiadas/ruta-de-los-acantilados/", "en"): ("/rutas-guiadas/ruta-de-los-acantilados/", "es"),
+    ("/guided-tours/serra-gelada/", "es"): ("/rutas-guiadas/ruta-serra-gelada/", "es"),
+}
+# Se generan con plantilla propia (sin formulario): contacto
+PROPIAS = {("/contact-us/", "en"): "/contact-us/", ("/contacto/", "es"): "/es/contacto/"}
 TAGS_OK = {"p", "h2", "h3", "h4", "h5", "ul", "ol", "li", "a", "strong", "b", "em", "i", "br", "img",
            "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "th", "td", "iframe", "hr"}
 QUITAR = ("script, style, noscript, form, button, input, select, textarea, svg, .related-articles, "
@@ -45,7 +59,7 @@ QUITAR = ("script, style, noscript, form, button, input, select, textarea, svg, 
 
 def cargar():
     datos = {}
-    for f in sorted(glob.glob(os.path.join(WB, "paginas*.json"))) + glob.glob(os.path.join(WB, "muestra.json")):
+    for f in sorted(glob.glob(os.path.join(WB, "paginas*.json"))):
         with open(f, encoding="utf-8") as fh:
             for k, v in json.load(fh).items():
                 if k not in datos or v["ts"] > datos[k]["ts"]:
@@ -174,7 +188,15 @@ def limpiar_html(nodo, mapa_urls):
             el.unwrap()
         elif el.name not in ("a", "img", "iframe", "td", "th"):
             el.attrs = {}
-    html = str(nodo)
+    for a in nodo.find_all("a"):
+        if not a.get_text(strip=True) and not a.find("img"):
+            a.decompose()
+    for t in nodo.find_all(string=re.compile(r"^\s*(BOOK (NOW|HERE)|RESERVA(R)? (AHORA|AQU[IÍ])|RESERVAR|No products in cart\.?)\s*$", re.I)):
+        par = t.parent
+        t.extract()
+        if par is not None and par.name in ("h2", "h3", "h4", "h5", "a", "p", "strong") and not par.get_text(strip=True) and not par.find("img"):
+            par.decompose()
+    html = nodo.decode_contents() if nodo.name in ("body", "div", "section", "html") else str(nodo)
     html = re.sub(r"<(p|h\d|li|strong|em|b|i|figure|figcaption|blockquote)>\s*(&nbsp;| |<br/?>|\s)*\s*</\1>", "", html)
     html = re.sub(r"(<br/?>\s*){3,}", "<br><br>", html)
     html = re.sub(r"\n{2,}", "\n", html)
@@ -262,6 +284,7 @@ def texto(el):
 
 def titulo_limpio(t):
     t = re.sub(r"\s*[-–|]\s*ROWILD PACKRAFT.*$", "", t or "", flags=re.I).strip()
+    t = re.sub(r"\s+-\s+(PACKRAFTING TRIPS|VIAJES DE PACKRAFTING|PACKRAFTING EXPERIENCE)$", "", t, flags=re.I)
     return t
 
 
@@ -304,7 +327,7 @@ def extraer_menu(s, mapa_urls):
             sub = li.find("ul")
             hijos = items(sub) if sub else []
             if url or hijos:
-                res.append({"texto": txt.title() if txt.isupper() else txt, "url": url, "hijos": hijos})
+                res.append({"texto": txt, "url": url, "hijos": hijos})
         return res
 
     return items(ul)
@@ -326,18 +349,25 @@ def main():
     for (ruta, lang), (s, v) in sopas.items():
         if FUERA.search(ruta):
             continue
-        if not s.body:
+        if not s.body or (ruta, lang) in NO_PUBLICAR or (ruta, lang) in DUPLICADAS:
             continue
         mapa_urls[(ruta, lang)] = nueva_url(ruta, lang)
+    for (ruta, lang), url in PROPIAS.items():
+        mapa_urls[(ruta, lang)] = url
+    redirecciones = []
+    for (ruta, lang), dest in DUPLICADAS.items():
+        if dest in mapa_urls:
+            mapa_urls[(ruta, lang)] = mapa_urls[dest]
+            redirecciones.append((nueva_url(ruta, lang), mapa_urls[dest]))
     # El blog y la portada se generan aparte
     mapa_urls[("/blog/", "en")] = "/blog/"
     mapa_urls[("/blog/", "es")] = "/es/blog/"
     mapa_urls[("/", "en")] = "/"
     mapa_urls[("/", "es")] = "/es/"
 
-    paginas, redirecciones = [], []
+    paginas = []
     for (ruta, lang), (s, v) in sorted(sopas.items()):
-        if (ruta, lang) not in mapa_urls or ruta in ("/", "/blog/"):
+        if (ruta, lang) not in mapa_urls or ruta in ("/", "/blog/") or (ruta, lang) in PROPIAS or (ruta, lang) in DUPLICADAS:
             continue
         clases = " ".join(s.body.get("class") or [])
         es_post = "single-post" in clases or re.match(r"^/20\d\d/\d\d/\d\d/", ruta) is not None
@@ -373,7 +403,7 @@ def main():
             "resumen": resumen.rsplit(" ", 1)[0] + "…" if len(resumen) >= 220 else resumen,
             "alternate": alt, "html": html, "captura": v["ts"],
         })
-        if lang == "es" and ("/" + ruta.strip("/") + "/", "en") not in mapa_urls:
+        if lang == "es" and (ruta, "en") not in mapa_urls:
             redirecciones.append((ruta, mapa_urls[(ruta, lang)]))
 
     # Alternates recíprocos

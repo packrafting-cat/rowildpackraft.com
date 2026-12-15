@@ -1,0 +1,24 @@
+---
+pagination:
+  data: idiomas
+  size: 1
+  alias: L
+permalink: "{{ '/contact-us/' if L == 'en' else '/es/contacto/' }}"
+layout: base.njk
+idiomas: ["en", "es"]
+eleventyComputed:
+  lang: "{{ L }}"
+  title: "{{ site.textos[L].contacto }}"
+  alternate: "{{ '/es/contacto/' if L == 'en' else '/contact-us/' }}"
+---
+{%- set t = site.textos[L] -%}
+<header class="pagehead"><div class="wrap pagehead__inner"><p class="eyebrow">Rowild Packraft</p><h1>{{ t.contacto }}</h1><p class="meta">{{ t.contactoTxt }}</p></div></header>
+<section class="narrow content">
+  <h3>Email</h3>
+  <p><a class="btn" href="mailto:{{ site.email }}">{{ t.escribenos }}</a> &nbsp; <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+  <h3>{{ t.telefono }}</h3>
+  <p>{% for tel in site.telefonos %}<a href="tel:{{ tel | replace(' ', '') }}">{{ tel }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <h3>{{ t.ubicacion }}</h3>
+  <p>{{ site.ubicacion }}</p>
+  <p>{% for r in site.redes %}<a href="{{ r.url }}" rel="noopener">{{ r.nombre }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
