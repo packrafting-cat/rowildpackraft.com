@@ -39,8 +39,8 @@ eleventyComputed:
     <div class="grid">
       {% for p in lista %}
       <a class="card" href="{{ p.url }}">
-        {% if p.imagen %}<div class="card__img" style="background-image:url('{{ p.imagen }}')"></div>{% else %}<div class="card__img card__img--vacia">Rowild</div>{% endif %}
-        <div class="card__body"><h3>{{ p.titulo }}</h3><p>{{ p.resumen | truncate(140) }}</p></div>
+        <div class="card__img" style="background-image:url('{{ p.imagen or site.imagenDefecto }}')"></div>
+        <div class="card__body"><h3>{{ p.titulo }}</h3><p>{{ (p.descripcion or p.resumen) | truncate(150) }}</p></div>
       </a>
       {% endfor %}
     </div>

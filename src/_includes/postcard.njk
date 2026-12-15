@@ -1,5 +1,5 @@
 <a class="card" href="{{ p.url }}">
-  {% if p.imagen %}<div class="card__img" style="background-image:url('{{ p.imagen }}')"></div>{% else %}<div class="card__img card__img--vacia">Rowild</div>{% endif %}
+  <div class="card__img" style="background-image:url('{{ p.imagen or site.imagenDefecto }}')"></div>
   <div class="card__body">
     {% if p.fecha %}<time datetime="{{ p.fecha }}">{{ p.fecha | fecha(p.lang) }}</time>{% endif %}
     <h3>{{ p.titulo }}</h3>

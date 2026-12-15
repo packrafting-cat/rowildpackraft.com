@@ -14,7 +14,7 @@ eleventyComputed:
   tipo: "{{ p.tipo }}"
 ---
 {%- set t = site.textos[p.lang] -%}
-<header class="pagehead" {% if p.imagen %}style="--img:url('{{ p.imagen }}')"{% endif %}>
+<header class="pagehead" style="--img:url('{{ p.imagen or site.imagenDefecto }}')">
   <div class="wrap pagehead__inner">
     {% if p.tipo == "post" %}<p class="eyebrow"><a href="{{ '/blog/' if p.lang == 'en' else '/es/blog/' }}">{{ t.blog }}</a></p>{% endif %}
     <h1>{{ p.titulo }}</h1>

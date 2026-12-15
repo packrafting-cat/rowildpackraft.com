@@ -136,95 +136,95 @@
  ],
  "es": [
   {
-   "texto": "CUSTOM ADVENTURES",
-   "url": "/custom-trips/",
+   "texto": "PERSONALIZADOS",
+   "url": "/es/viaje-personalizados/",
    "hijos": []
   },
   {
-   "texto": "GUIDED TOURS",
-   "url": "/guided-tours/",
+   "texto": "RUTAS GUIADAS",
+   "url": "/es/rutas-guiadas/",
    "hijos": [
     {
      "texto": "RUTA DE LOS ACANTILADOS",
-     "url": "/guided-tours/ruta-de-los-acantilados/",
+     "url": "/es/rutas-guiadas/ruta-de-los-acantilados/",
      "hijos": []
     },
     {
      "texto": "COVA TALLADA",
-     "url": "/guided-tours/cova-tallada/",
+     "url": "/es/rutas-guiadas/cova-tallada/",
      "hijos": []
     },
     {
      "texto": "GRANADELLA – AMBOLO",
-     "url": "/guided-tours/kayaking-granadella-ambolo/",
-     "hijos": []
-    },
-    {
-     "texto": "SERRA GELADA",
-     "url": "/es/rutas-guiadas/ruta-serra-gelada/",
+     "url": "/es/rutas-guiadas/kayaking-granadella-ambolo/",
      "hijos": []
     },
     {
      "texto": "BENAGÉBER",
-     "url": "/guided-tours/benageber/",
+     "url": "/es/rutas-guiadas/benageber/",
      "hijos": []
     },
     {
      "texto": "REGAJO",
-     "url": "/guided-tours/regajo/",
-     "hijos": []
-    },
-    {
-     "texto": "BOLARQUE",
-     "url": "/guided-tours/bolarque/",
+     "url": "/es/rutas-guiadas/regajo/",
      "hijos": []
     },
     {
      "texto": "TAVERTET",
-     "url": "/guided-tours/tavertet/",
+     "url": "/es/rutas-guiadas/tavertet/",
      "hijos": []
     },
     {
      "texto": "MONT-REBEI",
-     "url": "/guided-tours/mont-rebei/",
+     "url": "/es/rutas-guiadas/mont-rebei/",
+     "hijos": []
+    },
+    {
+     "texto": "BOLARQUE",
+     "url": "/es/rutas-guiadas/bolarque/",
+     "hijos": []
+    },
+    {
+     "texto": "RUTA PATRIMONIAL L'ALBIR - SERRA GELADA",
+     "url": "/es/rutas-guiadas/ruta-serra-gelada/",
      "hijos": []
     }
    ]
   },
   {
-   "texto": "COURSES",
-   "url": "/courses/",
+   "texto": "CURSOS",
+   "url": "/es/cursos-packrafting/",
    "hijos": [
     {
-     "texto": "PACKRAFTER LEVEL I",
-     "url": "/courses/packrafter-level-i/",
+     "texto": "PACKRAFTER NIVEL I",
+     "url": "/es/cursos-packrafting/packrafter-nivel-i/",
      "hijos": []
     },
     {
-     "texto": "WHITEWATER PACKRAFTER LEVEL II",
-     "url": "/courses/whitewater-packrafter-level-ii/",
+     "texto": "PACKRAFTER AGUAS BRAVAS NIVEL II",
+     "url": "/es/cursos-packrafting/packrafter-aguas-bravas-nivel-ii/",
      "hijos": []
     },
     {
-     "texto": "PACKRAFTING ADVANCED SKILLS",
-     "url": "/courses/packrafting-advanced-skills-level-iii/",
+     "texto": "TÉCNICAS AVANZADAS PACKRAFTING",
+     "url": "/es/cursos-packrafting/tecnicas-avanzadas-packrafting/",
      "hijos": []
     },
     {
-     "texto": "EXPEDITION PACKRAFTER LEVEL IV",
-     "url": "/courses/expedition-packrafter-level-iv/",
+     "texto": "PACKRAFTER EXPEDICIÓN NIVEL IV",
+     "url": "/es/cursos-packrafting/packrafter-expedicion-nivel-iv/",
      "hijos": []
     },
     {
-     "texto": "BIKERAFTING COURSE",
-     "url": "/courses/bikerafting-course/",
+     "texto": "CURSO BIKERAFTING",
+     "url": "/es/cursos-packrafting/curso-bikerafting-2/",
      "hijos": []
     }
    ]
   },
   {
-   "texto": "RENTALS",
-   "url": "/packraft-rentals/",
+   "texto": "ALQUILER",
+   "url": "/es/alquiler-packraft/",
    "hijos": []
   },
   {
@@ -232,17 +232,17 @@
    "url": null,
    "hijos": [
     {
-     "texto": "PACKRAFT & GEAR",
-     "url": "/what-is-packrafting/",
+     "texto": "QUÉ ES PACKRAFTING",
+     "url": "/es/que-es-packrafting/",
      "hijos": []
     },
     {
-     "texto": "OUR MOTIVATION",
-     "url": "/our-motivation/",
+     "texto": "NUESTRA MOTIVACIÓN",
+     "url": "/es/nuestra-motivacion/",
      "hijos": []
     },
     {
-     "texto": "THE TEAM",
+     "texto": "QUIENES SOMOS",
      "url": "/es/rowild-packraft-team/",
      "hijos": []
     },
@@ -252,18 +252,18 @@
      "hijos": []
     },
     {
-     "texto": "PARTNERS",
+     "texto": "COLABORADORES",
      "url": "/es/partners/",
      "hijos": []
     },
     {
-     "texto": "TERMS AND POLICIES",
+     "texto": "TÉRMINOS Y CONDICIONES",
      "url": "/es/terms-and-policies/",
      "hijos": []
     },
     {
-     "texto": "CONTACT",
-     "url": "/contact-us/",
+     "texto": "CONTACTO",
+     "url": "/es/contacto/",
      "hijos": []
     }
    ]

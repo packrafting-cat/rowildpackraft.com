@@ -1,8 +1,8 @@
 {
   "nombre": "Rowild Packraft",
   "url": "https://rowildpackraft.com",
-  "logo": null,
-  "favicon": "/assets/img/favicon.svg",
+  "logo": "/img/2020/03/logo-rowild-web.png",
+  "favicon": "/img/2020/02/cropped-ICONOWEB-192x192.png",
   "email": "info@rowildpackraft.com",
   "redes": [
     {
@@ -71,5 +71,6 @@
     "+34 644 22 58 36"
   ],
   "ubicacion": "Valencia, Spain",
-  "licencia": "TA-131-V"
+  "licencia": "TA-131-V",
+  "imagenDefecto": "/img/2020/03/packrafting-landscape.jpg"
 }

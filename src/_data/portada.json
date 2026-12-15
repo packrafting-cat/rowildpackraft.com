@@ -2,23 +2,61 @@
   "en": {
     "titulo": "Packrafting experiences",
     "texto": "Guided packrafting tours, courses and expeditions in Spain and Patagonia.",
-    "imagen": null,
+    "imagen": "/img/2021/01/rowild-packrafting-sea-adventure-scaled.jpg",
     "html": null,
-    "botones": [{ "texto": "Guided tours", "url": "/guided-tours/" }, { "texto": "Courses", "url": "/courses/" }, { "texto": "Blog", "url": "/blog/" }],
+    "botones": [
+      {
+        "texto": "Guided tours",
+        "url": "/guided-tours/"
+      },
+      {
+        "texto": "Courses",
+        "url": "/courses/"
+      },
+      {
+        "texto": "Blog",
+        "url": "/blog/"
+      }
+    ],
     "secciones": [
-      { "titulo": "Guided tours", "prefijo": "/guided-tours/" },
-      { "titulo": "Packrafting courses", "prefijo": "/courses/" }
+      {
+        "titulo": "Guided tours",
+        "prefijo": "/guided-tours/"
+      },
+      {
+        "titulo": "Packrafting courses",
+        "prefijo": "/courses/"
+      }
     ]
   },
   "es": {
     "titulo": "Experiencias en packraft",
     "texto": "Rutas guiadas, cursos y expediciones en packraft por España y la Patagonia.",
-    "imagen": null,
+    "imagen": "/img/2021/01/rowild-packrafting-sea-adventure-scaled.jpg",
     "html": null,
-    "botones": [{ "texto": "Rutas guiadas", "url": "/es/rutas-guiadas/" }, { "texto": "Cursos", "url": "/es/cursos-packrafting/" }, { "texto": "Blog", "url": "/es/blog/" }],
+    "botones": [
+      {
+        "texto": "Rutas guiadas",
+        "url": "/es/rutas-guiadas/"
+      },
+      {
+        "texto": "Cursos",
+        "url": "/es/cursos-packrafting/"
+      },
+      {
+        "texto": "Blog",
+        "url": "/es/blog/"
+      }
+    ],
     "secciones": [
-      { "titulo": "Rutas guiadas", "prefijo": "/rutas-guiadas/" },
-      { "titulo": "Cursos de packrafting", "prefijo": "/cursos-packrafting/" }
+      {
+        "titulo": "Rutas guiadas",
+        "prefijo": "/rutas-guiadas/"
+      },
+      {
+        "titulo": "Cursos de packrafting",
+        "prefijo": "/cursos-packrafting/"
+      }
     ]
   }
 }

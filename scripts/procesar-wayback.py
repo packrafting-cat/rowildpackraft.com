@@ -74,6 +74,30 @@ for raiz, _, ficheros in os.walk(os.path.join(WB, "uploads")):
         rel = os.path.relpath(os.path.join(raiz, f), os.path.join(WB, "uploads")).replace(os.sep, "/")
         UPLOADS[rel.lower()] = rel
 USADAS = set()
+# Variantes disponibles de cada imagen (WordPress guarda foto-1024x576.jpg, foto-300x169.jpg…)
+VARIANTES = {}
+for low, real in UPLOADS.items():
+    base = re.sub(r"-\d+x\d+(?:_c)?(\.\w+)$", r"\1", re.sub(r"-scaled(\.\w+)$", r"\1", low))
+    m = re.search(r"-(\d+)x\d+(?:_c)?\.\w+$", low)
+    VARIANTES.setdefault(base, []).append((int(m.group(1)) if m else 100000, real))
+
+
+_DIM = {}
+
+
+def es_icono(real):
+    """Iconos y miniaturas del maquetador (pines de mapa, iconos de fecha/precio…): no son fotos."""
+    if re.search(r"icon|iconfinder|decoration_|cropped-|-\d{2,3}x\d{2,3}(_c)?\.\w+$", real, re.I) and not re.search(r"-\d{3,4}x\d{3,4}", real):
+        if re.search(r"icon|iconfinder|decoration_|cropped-", real, re.I):
+            return True
+    if real not in _DIM:
+        try:
+            from PIL import Image
+            _DIM[real] = Image.open(os.path.join(WB, "uploads", real)).size
+        except Exception:
+            _DIM[real] = (0, 0)
+    w, h = _DIM[real]
+    return max(w, h) < 260
 
 
 def imagen_local(url):
@@ -84,11 +108,19 @@ def imagen_local(url):
     if not m:
         return None
     rel = unquote(m.group(1))
-    candidatos = [rel, re.sub(r"-\d+x\d+(\.\w+)$", r"\1", rel), re.sub(r"-scaled(\.\w+)$", r"\1", rel),
+    candidatos = [rel, re.sub(r"-\d+x\d+(?:_c)?(\.\w+)$", r"\1", rel), re.sub(r"-scaled(\.\w+)$", r"\1", rel),
                   re.sub(r"\.(jpe?g|png)\.webp$", r".\1", rel)]
     for c in candidatos:
         if c.lower() in UPLOADS:
             real = UPLOADS[c.lower()]
+            if es_icono(real):
+                return None
+            USADAS.add(real)
+            return "/img/" + real
+    base = re.sub(r"-\d+x\d+(?:_c)?(\.\w+)$", r"\1", re.sub(r"-scaled(\.\w+)$", r"\1", rel.lower()))
+    if VARIANTES.get(base):
+        ancho, real = max(VARIANTES[base])
+        if ancho >= 250 and not es_icono(real):
             USADAS.add(real)
             return "/img/" + real
     return None
@@ -154,7 +186,12 @@ def limpiar_html(nodo, mapa_urls):
         if not re.search(r"youtube|vimeo|google\.com/maps|wikiloc", src):
             ifr.decompose()
             continue
-        ifr.attrs = {"src": src, "loading": "lazy", "allowfullscreen": "", "title": ifr.get("title", "Vídeo")}
+        yt = re.search(r"youtube(?:-nocookie)?\.com/embed/([\w-]{6,})", src)
+        if yt:
+            src = "https://www.youtube-nocookie.com/embed/" + yt.group(1)
+        elif src.startswith("//"):
+            src = "https:" + src
+        ifr.attrs = {"src": src, "loading": "lazy", "allowfullscreen": "", "title": ifr.get("title") or "Vídeo"}
     for a in nodo.find_all("a"):
         href = a.get("href", "")
         k = clave(href)
@@ -298,10 +335,11 @@ def contenido_principal(s):
     return s.body
 
 
-def extraer_menu(s, mapa_urls):
+def extraer_menu(s, mapa_urls, lang="en"):
     ul = None
+    marca = "RUTAS GUIADAS" if lang == "es" else "GUIDED TOURS"
     for cand in s.select("ul#menu-main-menu, ul.main-menu, #main-menu > ul, nav#main_menu ul, .main-nav > ul, ul[id^=menu-]"):
-        if len(cand.find_all("li")) >= 5:
+        if len(cand.find_all("li")) >= 5 and marca in cand.get_text(" ").upper():
             ul = cand
             break
     if not ul:
@@ -314,7 +352,7 @@ def extraer_menu(s, mapa_urls):
             if not a:
                 continue
             txt = texto(a)
-            if not txt or li.get("class") and any("wpml" in c for c in li.get("class")):
+            if not txt or txt.upper() in ("HOME", "INICIO") or li.get("class") and any("wpml" in c for c in li.get("class")):
                 continue
             k = clave(a.get("href", ""))
             url = None
@@ -365,6 +403,32 @@ def main():
     mapa_urls[("/", "en")] = "/"
     mapa_urls[("/", "es")] = "/es/"
 
+    # Miniaturas: en listados (blog, rutas, relacionados) cada foto enlaza a su página
+    miniaturas = {}
+    for (_, _l), (s, v) in sopas.items():
+        for img in s.find_all("img"):
+            src = mejor_src(img)
+            if not src or "comunitat-valenciana" in src:
+                continue
+            destino = None
+            a = img.find_parent("a")
+            if a and clave(a.get("href")):
+                destino = clave(a.get("href"))
+            else:
+                cont = img.parent
+                for _ in range(4):
+                    if cont is None:
+                        break
+                    hrefs = {clave(x.get("href"))[:2] for x in cont.find_all("a") if clave(x.get("href"))}
+                    if len(hrefs) == 1:
+                        destino = next(iter(hrefs)) + ("",)
+                        break
+                    if len(hrefs) > 1:
+                        break
+                    cont = cont.parent
+            if destino and "/wp-content/" not in destino[0]:
+                miniaturas.setdefault((destino[0], destino[1]), src)
+
     paginas = []
     for (ruta, lang), (s, v) in sorted(sopas.items()):
         if (ruta, lang) not in mapa_urls or ruta in ("/", "/blog/") or (ruta, lang) in PROPIAS or (ruta, lang) in DUPLICADAS:
@@ -380,7 +444,11 @@ def main():
         if len(BeautifulSoup(html, "html.parser").get_text(strip=True)) < 40:
             print("  vacía:", lang, ruta)
             continue
-        portada = imagen_local(og("og:image")) or (re.search(r'src="(/img/[^"]+)"', html) or [None, None])[1]
+        dest = s.select_one(".kl-blog-post-img")
+        dest_img = dest.find("img") if dest else None
+        portada = imagen_local(og("og:image")) or miniaturas.get((ruta, lang)) or miniaturas.get((ruta, "en" if lang == "es" else "es")) or (imagen_local(dest.get("href")) if dest else None) or (mejor_src(dest_img) if dest_img else None) or (re.search(r'src="(/img/[^"]+)"', html) or [None, None])[1]
+        if portada and "comunitat-valenciana" in portada:
+            portada = None
         fecha = None
         m = re.match(r"^/(20\d\d)/(\d\d)/(\d\d)/", ruta)
         if m:
@@ -420,20 +488,47 @@ def main():
     for lang in ("en", "es"):
         mejor = []
         for (ruta, l), (s, v) in sopas.items():
-            if l != lang:
-                continue
-            m = extraer_menu(s, mapa_urls)
+            m = extraer_menu(s, mapa_urls, lang)
             if sum(1 + len(x["hijos"]) for x in m) > sum(1 + len(x["hijos"]) for x in mejor):
                 mejor = m
+        for item in mejor:
+            if item["url"] and item["hijos"]:
+                ya = {h["url"] for h in item["hijos"]}
+                for (r2, l2), u2 in sorted(mapa_urls.items()):
+                    if l2 == lang and u2.startswith(item["url"]) and u2 != item["url"] and u2 not in ya and (r2, l2) not in DUPLICADAS and (r2, l2) in sopas:
+                        s2 = sopas[(r2, l2)][0]
+                        t2 = titulo_limpio(texto(s2.select_one("h1")) or "") or r2.strip("/").split("/")[-1]
+                        item["hijos"].append({"texto": t2.upper(), "url": u2, "hijos": []})
+                        ya.add(u2)
         menu[lang] = mejor
 
     # 3) Copiar imágenes usadas
     if os.path.isdir(IMG):
         shutil.rmtree(IMG)
+    # Logo, icono e imágenes de portada que usan las plantillas
+    for rel in ("2020/03/logo-rowild-web.png", "2020/02/cropped-ICONOWEB-192x192.png",
+                "2021/01/rowild-packrafting-sea-adventure-scaled.jpg", "2021/01/regajo-rowild-packrafting-trip-scaled.jpg",
+                "2020/03/packrafting-landscape.jpg"):
+        if os.path.exists(os.path.join(WB, "uploads", rel)):
+            USADAS.add(rel)
+    from PIL import Image
     for rel in sorted(USADAS):
         dst = os.path.join(IMG, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(os.path.join(WB, "uploads", rel), dst)
+        org = os.path.join(WB, "uploads", rel)
+        try:
+            im = Image.open(org)
+            if im.width > 1800 and im.format == "JPEG":
+                im.thumbnail((1800, 1800))
+                im.save(dst, "JPEG", quality=82, optimize=True, progressive=True)
+                continue
+            if rel.endswith("logo-rowild-web.png"):
+                im.thumbnail((600, 200))
+                im.save(dst, "PNG", optimize=True)
+                continue
+        except Exception:
+            pass
+        shutil.copy2(org, dst)
 
     paginas.sort(key=lambda p: (p["tipo"], p["fecha"] or "", p["url"]), reverse=True)
     with open(os.path.join(SRC, "_data", "paginas.json"), "w", encoding="utf-8") as f:
