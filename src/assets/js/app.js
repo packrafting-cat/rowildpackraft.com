@@ -14,5 +14,12 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".nav__item")) menus.forEach((d) => (d.open = false));
   });
+  // Enlaces a otras webs: siempre en una pestaña nueva
+  document.querySelectorAll('a[href^="http"]').forEach((a) => {
+    if (a.hostname !== location.hostname) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+  });
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();

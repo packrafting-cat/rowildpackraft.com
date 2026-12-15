@@ -68,7 +68,7 @@
         <h3>{{ site.nombre }}</h3>
         <p>{{ t.lema }}</p>
         {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
-        {% for r in site.redes %}<a href="{{ r.url }}" rel="noopener">{{ r.nombre }}</a>{% endfor %}
+        {% for r in site.redes %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.nombre }}</a>{% endfor %}
       </div>
       {%- for m in menu[L] %}{% if m.hijos and m.hijos.length and loop.index > 1 %}
       <div>

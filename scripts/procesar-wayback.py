@@ -214,7 +214,7 @@ def limpiar_html(nodo, mapa_urls):
                 continue
             a.attrs = {"href": href}
         elif href.startswith(("http", "mailto:", "tel:")):
-            a.attrs = {"href": href, "rel": "noopener"} if href.startswith("http") else {"href": href}
+            a.attrs = {"href": href, "target": "_blank", "rel": "noopener noreferrer"} if href.startswith("http") else {"href": href}
         else:
             a.unwrap()
     # Desenvolver todo lo que no es contenido

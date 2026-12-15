@@ -20,5 +20,5 @@ eleventyComputed:
   <p>{% for tel in site.telefonos %}<a href="tel:{{ tel | replace(' ', '') }}">{{ tel }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
   <h3>{{ t.ubicacion }}</h3>
   <p>{{ site.ubicacion }}</p>
-  <p>{% for r in site.redes %}<a href="{{ r.url }}" rel="noopener">{{ r.nombre }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  <p>{% for r in site.redes %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.nombre }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 </section>
