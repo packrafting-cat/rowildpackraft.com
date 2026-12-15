@@ -1,0 +1,12 @@
+---
+layout: base.njk
+title: Page not found
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<header class="pagehead"><div class="wrap pagehead__inner"><h1>{{ site.textos.en.noExiste }}</h1><p class="meta">{{ site.textos.es.noExiste }}</p></div></header>
+<section class="narrow content">
+  <p>{{ site.textos.en.noExisteTxt }}</p>
+  <p>{{ site.textos.es.noExisteTxt }}</p>
+  <p><a class="btn" href="/">{{ site.textos.en.inicio }}</a> <a class="btn btn--ghost" href="/es/">{{ site.textos.es.inicio }}</a> <a class="btn btn--ghost" href="/blog/">Blog</a></p>
+</section>

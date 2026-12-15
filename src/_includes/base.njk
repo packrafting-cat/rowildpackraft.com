@@ -1,0 +1,86 @@
+{%- set L = lang or "en" -%}
+{%- set t = site.textos[L] -%}
+<!DOCTYPE html>
+<html lang="{{ L }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.nombre }}</title>
+  <meta name="description" content="{{ description or t.lema }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- if alternate %}
+  <link rel="alternate" hreflang="{{ L }}" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="{{ 'es' if L == 'en' else 'en' }}" href="{{ site.url }}{{ alternate }}">
+  {%- endif %}
+  <meta property="og:title" content="{{ title or site.nombre }}">
+  <meta property="og:description" content="{{ description or t.lema }}">
+  <meta property="og:type" content="{{ 'article' if tipo == 'post' else 'website' }}">
+  {% if imagen %}<meta property="og:image" content="{{ site.url }}{{ imagen }}">{% endif %}
+  <link rel="preload" href="/assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="{{ site.favicon }}">
+  <script>
+    // La web antigua servía el castellano con ?lang=es: lo mandamos a /es/...
+    (function () { try {
+      var q = new URLSearchParams(location.search);
+      if (q.get("lang") === "es" && location.pathname.indexOf("/es/") !== 0) location.replace("/es" + location.pathname);
+    } catch (e) {} })();
+  </script>
+</head>
+<body class="{{ bodyclass }}">
+  <a class="skip" href="#main">{{ t.saltar }}</a>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="{{ '/' if L == 'en' else '/es/' }}" aria-label="{{ site.nombre }}">
+        {% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.nombre }}">{% else %}Rowild<b>Packraft</b>{% endif %}
+      </a>
+      <button class="navtoggle" aria-expanded="false" aria-controls="nav">{{ t.menu }}</button>
+      <nav id="nav" class="nav">
+        {%- for m in menu[L] %}
+          {%- if m.hijos and m.hijos.length %}
+          <details class="nav__item{% if loop.last %} nav__item--info{% endif %}">
+            <summary>{{ m.texto }}</summary>
+            <div class="nav__sub">
+              {% if m.url %}<a href="{{ m.url }}">{{ m.texto }}</a>{% endif %}
+              {%- for h in m.hijos %}<a href="{{ h.url }}">{{ h.texto }}</a>{% endfor %}
+            </div>
+          </details>
+          {%- else %}
+          <a href="{{ m.url }}">{{ m.texto }}</a>
+          {%- endif %}
+        {%- endfor %}
+        <span class="lang">
+          <a href="{{ page.url if L == 'en' else (alternate or '/') }}" hreflang="en" {% if L == 'en' %}aria-current="true"{% endif %}>EN</a>
+          <a href="{{ page.url if L == 'es' else (alternate or '/es/') }}" hreflang="es" {% if L == 'es' %}aria-current="true"{% endif %}>ES</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <h3>{{ site.nombre }}</h3>
+        <p>{{ t.lema }}</p>
+        {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+        {% for r in site.redes %}<a href="{{ r.url }}" rel="noopener">{{ r.nombre }}</a>{% endfor %}
+      </div>
+      {%- for m in menu[L] %}{% if m.hijos and m.hijos.length and loop.index > 1 %}
+      <div>
+        <h3>{{ m.texto }}</h3>
+        {%- for h in m.hijos | limit(9) %}<a href="{{ h.url }}">{{ h.texto }}</a>{% endfor %}
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+    <div class="wrap footer__legal">
+      <span>© 2018–<span data-year>2026</span> {{ site.nombre }}</span>
+      <span>{{ t.archivo }}</span>
+    </div>
+  </footer>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

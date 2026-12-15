@@ -1,0 +1,30 @@
+---
+pagination:
+  data: paginas
+  size: 1
+  alias: p
+permalink: "{{ p.url }}"
+layout: base.njk
+eleventyComputed:
+  title: "{{ p.titulo }}"
+  description: "{{ p.descripcion }}"
+  lang: "{{ p.lang }}"
+  alternate: "{{ p.alternate }}"
+  imagen: "{{ p.imagen }}"
+  tipo: "{{ p.tipo }}"
+---
+{%- set t = site.textos[p.lang] -%}
+<header class="pagehead" {% if p.imagen %}style="--img:url('{{ p.imagen }}')"{% endif %}>
+  <div class="wrap pagehead__inner">
+    {% if p.tipo == "post" %}<p class="eyebrow"><a href="{{ '/blog/' if p.lang == 'en' else '/es/blog/' }}">{{ t.blog }}</a></p>{% endif %}
+    <h1>{{ p.titulo }}</h1>
+    {% if p.tipo == "post" %}<p class="meta">{% if p.fecha %}{{ t.publicado }} {{ p.fecha | fecha(p.lang) }}{% endif %}{% if p.autor %} · {{ t.por }} {{ p.autor }}{% endif %}{% if p.categorias.length %} · {{ p.categorias | join(", ") }}{% endif %}</p>{% endif %}
+  </div>
+</header>
+<article class="{{ 'narrow' if p.tipo == 'post' else 'wrap' }} content">
+  {{ p.html | safe }}
+  {% if p.alternate %}<p class="aviso"><a href="{{ p.alternate }}" hreflang="{{ 'es' if p.lang == 'en' else 'en' }}">{{ t.otroIdioma }} →</a></p>{% endif %}
+  {% if p.tipo == "post" %}
+  <nav class="postnav"><a class="btn btn--ghost" href="{{ '/blog/' if p.lang == 'en' else '/es/blog/' }}">← {{ t.volver }}</a></nav>
+  {% endif %}
+</article>

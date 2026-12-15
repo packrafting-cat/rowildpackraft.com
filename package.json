@@ -1,0 +1,19 @@
+{
+  "name": "rowildpackraft",
+  "version": "1.0.0",
+  "description": "Web estática de Rowild Packraft recuperada del Wayback Machine (Eleventy + Cloudflare Pages)",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "procesar": "node scripts/procesar-wayback.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "cheerio": "^1.2.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

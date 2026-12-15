@@ -1,0 +1,27 @@
+---
+pagination:
+  data: idiomas
+  size: 1
+  alias: L
+permalink: "{{ '/blog/' if L == 'en' else '/es/blog/' }}"
+layout: base.njk
+idiomas: ["en", "es"]
+eleventyComputed:
+  lang: "{{ L }}"
+  title: "Blog"
+  alternate: "{{ '/es/blog/' if L == 'en' else '/blog/' }}"
+---
+{%- set t = site.textos[L] -%}
+{%- set lista = paginas | posts(L) -%}
+<header class="pagehead" {% if lista[0].imagen %}style="--img:url('{{ lista[0].imagen }}')"{% endif %}>
+  <div class="wrap pagehead__inner">
+    <p class="eyebrow">Rowild Packraft</p>
+    <h1>{{ t.blog }}</h1>
+    <p class="meta">{{ t.blogLema }}</p>
+  </div>
+</header>
+<section class="wrap block">
+  <div class="grid">
+    {% for p in lista %}{% include "postcard.njk" %}{% endfor %}
+  </div>
+</section>

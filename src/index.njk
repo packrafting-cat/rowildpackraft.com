@@ -1,0 +1,63 @@
+---
+pagination:
+  data: idiomas
+  size: 1
+  alias: L
+permalink: "{{ '/' if L == 'en' else '/es/' }}"
+layout: base.njk
+idiomas: ["en", "es"]
+eleventyComputed:
+  lang: "{{ L }}"
+  alternate: "{{ '/es/' if L == 'en' else '/' }}"
+  imagen: "{{ portada[L].imagen }}"
+---
+{%- set t = site.textos[L] -%}
+{%- set h = portada[L] -%}
+{%- set entradas = paginas | posts(L) -%}
+<section class="hero" {% if h.imagen %}style="--img:url('{{ h.imagen }}')"{% endif %}>
+  <div class="wrap hero__inner">
+    <p class="eyebrow">Rowild Packraft</p>
+    <h1>{{ h.titulo }}</h1>
+    <p>{{ h.texto }}</p>
+    <div class="actions">
+      {% for b in h.botones %}<a class="btn{% if not loop.first %} btn--ghost{% endif %}" href="{{ b.url }}">{{ b.texto }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if h.html %}
+<section class="wrap content">{{ h.html | safe }}</section>
+{% endif %}
+
+{% for sec in h.secciones %}
+{%- set lista = paginas | seccion(L, sec.prefijo) -%}
+{% if lista.length %}
+<section class="block{% if loop.index0 % 2 == 0 %} block--tint{% endif %}">
+  <div class="wrap">
+    <h2>{{ sec.titulo }}</h2>
+    {% if sec.texto %}<p>{{ sec.texto }}</p>{% endif %}
+    <div class="grid">
+      {% for p in lista %}
+      <a class="card" href="{{ p.url }}">
+        {% if p.imagen %}<div class="card__img" style="background-image:url('{{ p.imagen }}')"></div>{% else %}<div class="card__img card__img--vacia">Rowild</div>{% endif %}
+        <div class="card__body"><h3>{{ p.titulo }}</h3><p>{{ p.resumen | truncate(140) }}</p></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+{% if entradas.length %}
+<section class="block">
+  <div class="wrap">
+    <h2>{{ t.blog }}</h2>
+    <p>{{ t.blogLema }}</p>
+    <div class="grid">
+      {% for p in entradas | limit(6) %}{% include "postcard.njk" %}{% endfor %}
+    </div>
+    <p style="margin-top:1.5rem"><a class="btn" href="{{ '/blog/' if L == 'en' else '/es/blog/' }}">{{ t.todas }}</a></p>
+  </div>
+</section>
+{% endif %}

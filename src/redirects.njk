@@ -1,0 +1,43 @@
+---
+permalink: /_redirects
+eleventyExcludeFromCollections: true
+---
+# Redirecciones de las URLs antiguas de WordPress (Cloudflare Pages)
+/index.html          /             301
+/lang-en/            /             301
+/inicio/             /es/          301
+/blog/page/*         /blog/        301
+/category/*          /blog/        301
+/tag/*               /blog/        301
+/author/*            /blog/        301
+/2018/*              /blog/        301
+/2019/*              /blog/        301
+/2020/*              /blog/        301
+/2021/*              /blog/        301
+/2022/*              /blog/        301
+/2023/*              /blog/        301
+/shop/*              /             301
+/packraft-shop/*     /             301
+/producto/*          /             301
+/categoria-producto/* /            301
+/product-category/*  /             301
+/cart/*              /             301
+/checkout/*          /             301
+/my-account/*        /             301
+/mi-cuenta/*         /             301
+/booking/*           /             301
+/schedule/*          /             301
+/portfolio/*         /             301
+/portfolio_tags/*    /             301
+/project_category/*  /             301
+/client-galleries/*  /             301
+/layout_manager/*    /             301
+/znpb_template_mngr/* /            301
+/feed/*              /             301
+/wp-admin/*          /             301
+/wp-login.php        /             301
+/wp-content/uploads/* /img/:splat  301
+# Entradas y páginas que solo existían en castellano (?lang=es)
+{%- for r in redirecciones %}
+{{ r.de }} {{ r.a }} 301
+{%- endfor %}

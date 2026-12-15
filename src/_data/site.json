@@ -1,0 +1,44 @@
+{
+  "nombre": "Rowild Packraft",
+  "url": "https://rowildpackraft.com",
+  "logo": null,
+  "favicon": "/assets/img/favicon.svg",
+  "email": null,
+  "redes": [],
+  "textos": {
+    "en": {
+      "lema": "Packrafting trips, courses and guided tours in Spain and Patagonia",
+      "saltar": "Skip to content",
+      "menu": "Menu",
+      "blog": "Blog",
+      "blogLema": "Packrafting stories, routes, gear and tips from the Rowild team.",
+      "leer": "Read more",
+      "todas": "All posts",
+      "publicado": "Published",
+      "por": "by",
+      "volver": "Back to the blog",
+      "archivo": "Static archive of the original rowildpackraft.com",
+      "otroIdioma": "Leer en castellano",
+      "noExiste": "Page not found",
+      "noExisteTxt": "This page doesn't exist or got lost when the old website was archived.",
+      "inicio": "Back home"
+    },
+    "es": {
+      "lema": "Viajes en packraft, cursos y rutas guiadas en España y la Patagonia",
+      "saltar": "Saltar al contenido",
+      "menu": "Menú",
+      "blog": "Blog",
+      "blogLema": "Historias, rutas, material y consejos de packrafting del equipo Rowild.",
+      "leer": "Leer más",
+      "todas": "Todas las entradas",
+      "publicado": "Publicado el",
+      "por": "por",
+      "volver": "Volver al blog",
+      "archivo": "Archivo estático de la web original rowildpackraft.com",
+      "otroIdioma": "Read in English",
+      "noExiste": "Página no encontrada",
+      "noExisteTxt": "Esta página no existe o se perdió al archivar la web antigua.",
+      "inicio": "Volver al inicio"
+    }
+  }
+}
